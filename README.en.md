@@ -2,7 +2,7 @@
   <img src="static/logo.svg" alt="PleasePrintit logo" width="112">
 </p>
 
-<h1 align="center">PleasePrintit</h1>
+<h1 align="center">PleasePrintit – Self-Hosted 3D Print Request &amp; Queue Manager</h1>
 
 <p align="center"><a href="README.md">Deutsch</a> · <b>English</b></p>
 
