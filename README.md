@@ -29,6 +29,7 @@
 </p>
 
 <p align="center">
+  <a href="#live-demo">Live-Demo</a> ·
   <a href="#aktivität">Aktivität</a> ·
   <a href="#so-läufts-ab">So läuft's ab</a> ·
   <a href="#screenshots">Screenshots</a> ·
@@ -56,6 +57,17 @@ Wer einen 3D-Drucker hat, kennt das: „Kannst du mir das mal drucken?“, dazu 
 Gedacht für den privaten Kreis von einer Handvoll bis etwa 50 Leuten, selbst gehostet mit Docker, ohne Cloud und ohne Tracking. Läuft auf dem NAS, einem kleinen Server oder einem **Raspberry Pi**: fertiges Image, ein Befehl, keine Datenbank einzurichten.
 
 > **In English:** PleasePrintit is a self-hosted **3D print request queue** for people who own a 3D printer and keep getting “can you print this for me?” messages. Friends join via invite link and submit print requests from Printables, MakerWorld or Thingiverse links or their own STL/3MF files, pick filament and color, and track the status (submitted → planned → printed). You get a sorted queue with an in-browser 3D model viewer, build-plate fit check, filament weight and cost estimate, e-mail notifications and daily backups. Runs as a hardened Docker container (Flask, SQLite, three.js) with a prebuilt multi-arch image (amd64 and arm64, so a Raspberry Pi works too) and deploys with Docker Compose or Dockhand. The user interface is available in German, English and French. **→ [Full English guide](README.en.md)**
+
+## Live-Demo
+
+Zum Ausprobieren, ganz ohne Installation: **[demo.neodk.ipv64.de](https://demo.neodk.ipv64.de)**
+
+| Anmelden als | Name | Passwort |
+| --- | --- | --- |
+| Werkstatt (Admin) | `admin` | `demo1234` |
+| Freundin | `clara` | `demo1234` |
+
+Die Demo enthält Beispieldaten und wird alle 3 Stunden zurückgesetzt. Mail, Links, Einstellungen und neue Konten sind gesperrt. Bitte trage nichts Echtes ein.
 
 ## Aktivität
 

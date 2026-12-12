@@ -29,6 +29,7 @@
 </p>
 
 <p align="center">
+  <a href="#live-demo">Live demo</a> ·
   <a href="#activity">Activity</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#screenshots">Screenshots</a> ·
@@ -56,6 +57,17 @@ If you own a 3D printer, you know the drill: “Could you print this for me?”,
 Built for a private circle of a handful up to about 50 people, self-hosted with Docker, no cloud, no tracking.
 
 > **Note:** The app speaks **German, English and French** – everyone picks their language at the bottom of the page or in their profile. Menu names in this guide are given in German with the English meaning in brackets.
+
+## Live demo
+
+Try it yourself, no installation needed: **[demo.neodk.ipv64.de](https://demo.neodk.ipv64.de)**
+
+| Sign in as | Name | Password |
+| --- | --- | --- |
+| Workshop (admin) | `admin` | `demo1234` |
+| Friend | `clara` | `demo1234` |
+
+The demo holds sample data and resets every 3 hours. Mail, links, settings and new accounts are disabled. Please do not enter anything real.
 
 ## Activity
 
