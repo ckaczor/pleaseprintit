@@ -6,7 +6,7 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 
 ## [Unreleased]
 
-## [1.17.1] – 2026-12-13
+## [1.17.2] – 2026-12-13
 
 ### Added
 - **“How it works”:** A help page for beginners, readable without signing in, with the tabs FAQ, House rules and The printer (your own text, a table of technical data, largest print size, filaments in stock). All texts can be edited under **Settings → Workshop**, and addresses become links. The idea comes from elpatron68’s onboarding site, thank you!
@@ -16,6 +16,7 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 
 ### Changed
 - **G-code list:** compact and collapsible, each file on its own by its title. The slot selection stays readable with several tools. Thanks to elpatron68 for the suggestion and the template.
+- **G-code “printed”:** The tick is now visible in front of each file, even while the row is collapsed.
 - **Settings:** “Workshop” has a second row of tabs: General, Welcome and help, Prices and payment, Backup.
 - **Separators:** “--” instead of the middle dot in headings, texts and e-mails.
 - **“Glas” design:** real frosted glass with saturated, translucent surfaces over a wave graphic, light and dark.
@@ -276,8 +277,8 @@ First self-hosting release.
 - Tests, compose validation and a Docker test run via GitHub Actions, Dependabot for dependencies.
 - MIT license, `SECURITY.md`, issue templates and `AGENTS.md`.
 
-[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.17.1...HEAD
-[1.17.1]: https://github.com/neodk2004/pleaseprintit/compare/v1.16.0...v1.17.1
+[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.17.2...HEAD
+[1.17.2]: https://github.com/neodk2004/pleaseprintit/compare/v1.16.0...v1.17.2
 [1.16.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.14.2...v1.15.0
 [1.14.2]: https://github.com/neodk2004/pleaseprintit/compare/v1.13.0...v1.14.2
