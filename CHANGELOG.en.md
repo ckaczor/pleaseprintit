@@ -6,6 +6,19 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 
 ## [Unreleased]
 
+## [1.17.0] – 2026-12-13
+
+### Added
+- **“How it works”:** A help page for beginners, readable without signing in, with the tabs FAQ, House rules and The printer (your own text, a table of technical data, largest print size, filaments in stock). All texts can be edited under **Settings → Workshop**, and addresses become links. The idea comes from elpatron68’s onboarding site, thank you!
+- **Start card and welcome:** New friends see three steps to their first print. The workshop can show its own welcome text on the sign-in page.
+- **G-code “printed”:** Each file can be ticked off as printed. When the printer reports “complete” through Moonraker, this happens by itself.
+- **Demo mode (`DEMO=1`):** for a public showcase. Requests can be viewed and worked on; settings, mail, links and new accounts are locked.
+
+### Changed
+- **G-code list:** compact and collapsible, each file on its own by its title. The slot selection stays readable with several tools. Thanks to elpatron68 for the suggestion and the template.
+- **Settings:** “Workshop” has a second row of tabs: General, Welcome and help, Prices and payment, Backup.
+- **Headings:** “Workshop -- settings” instead of the middle dot.
+
 ## [1.16.0] – 2026-12-11
 
 ### Added
@@ -254,7 +267,8 @@ First self-hosting release.
 - Tests, compose validation and a Docker test run via GitHub Actions, Dependabot for dependencies.
 - MIT license, `SECURITY.md`, issue templates and `AGENTS.md`.
 
-[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.17.0...HEAD
+[1.17.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.14.2...v1.15.0
 [1.14.2]: https://github.com/neodk2004/pleaseprintit/compare/v1.13.0...v1.14.2

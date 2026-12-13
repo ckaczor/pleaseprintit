@@ -6,6 +6,19 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 
 ## [Unreleased]
 
+## [1.17.0] – 2026-12-13
+
+### Neu
+- **„So funktioniert’s“:** Eine Hilfeseite für Einsteiger, auch ohne Anmeldung lesbar, mit den Reitern FAQ, Hausregeln und Der Drucker (eigener Text, Tabelle mit technischen Daten, größte Druckgröße, vorrätige Filamente). Alle Texte sind unter **Einstellungen → Werkstatt** anpassbar, Adressen werden anklickbar. Die Idee stammt von der Einstiegsseite von elpatron68, danke!
+- **Startkarte und Begrüßung:** Neue Freunde sehen drei Schritte zum ersten Druck. Auf der Anmeldeseite kann die Werkstatt eine eigene Begrüßung zeigen.
+- **G-code „Gedruckt“:** Jede Datei lässt sich als gedruckt abhaken. Meldet der Drucker über Moonraker „fertig“, passiert das von selbst.
+- **Demo-Modus (`DEMO=1`):** für eine öffentliche Vorführung. Aufträge lassen sich ansehen und bearbeiten, Einstellungen, Mail, Links und neue Konten sind gesperrt.
+
+### Geändert
+- **G-code-Liste:** kompakt und einklappbar, jede Datei einzeln per Titel. Die Fach-Auswahl bleibt auch bei mehreren Werkzeugen lesbar. Danke an elpatron68 für Vorschlag und Vorlage.
+- **Einstellungen:** „Werkstatt“ hat eine zweite Reiterreihe: Allgemein, Begrüßung und Hilfe, Preise und Zahlung, Sicherung.
+- **Überschriften:** „Werkstatt -- Einstellungen“ statt Mittelpunkt.
+
 ## [1.16.0] – 2026-12-11
 
 ### Neu
@@ -254,7 +267,8 @@ Erste Version zum Selbsthosten.
 - Tests, Compose-Prüfung und Docker-Probestart per GitHub Actions, Dependabot für Abhängigkeiten.
 - MIT-Lizenz, `SECURITY.md`, Issue-Vorlagen und `AGENTS.md`.
 
-[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.17.0...HEAD
+[1.17.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.14.2...v1.15.0
 [1.14.2]: https://github.com/neodk2004/pleaseprintit/compare/v1.13.0...v1.14.2

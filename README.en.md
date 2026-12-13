@@ -179,6 +179,8 @@ flowchart LR
 - 📱 **App on the home screen:** on phones and tablets the app shows after sign-in how to add it.
 - 🖨️ **Open in slicer:** one click on a request opens the 3D file directly in OrcaSlicer, Bambu Studio or Creality Print on your computer; with several files the button asks which one. Pick which buttons appear in the settings.
 - 🖨️ **Creality K2 via Moonraker (optional):** printer status in the queue, send sliced G-code straight from the request and start it with the chosen CFS slot. With a go2rtc camera you get a live view, a still and a timelapse on the request (**Settings → Printer**).
+- ❓ **Help for beginners:** The “How it works” page explains the process to new friends (FAQ, house rules, printer). Edit its texts and a sign-in welcome under **Settings → Workshop**.
+- ✅ **Track your build plates:** Stored G-code files sit in a collapsible list and are ticked off as printed, by hand or through Moonraker.
 - 📦 **Archive with search:** printed and rejected requests move to the archive after a configurable period or with a button (several at once). Find them again by title, file, friend or date range.
 - 📈 **Statistics:** requests, grams and material cost per month, popular filaments and colors, waiting time and rejection reasons for you. Every friend sees their own numbers on their profile.
 - 🎨 **Your own look:** Under Settings → Workshop you give your workshop its **own name** and pick one of **nine designs** with their own layout, in light and dark: Workshop, Forest, Blueprint, Glass, Aurora, Panel, Terminal, Newspaper and Pop. The name, accent colour, font and logo colour also go into the **status emails** (with a plain-text version), so they are clearly recognisable as coming from your workshop.
