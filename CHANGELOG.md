@@ -6,6 +6,15 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 
 ## [Unreleased]
 
+## [1.18.0] – 2026-12-15
+
+### Neu
+- **Anmeldung per OpenID Connect (optional):** z. B. mit Authentik, aus der Farm-Edition übernommen. Ohne `OIDC_ISSUER` bleibt alles wie bisher. Dazu nur-OIDC-Anmeldung, Konten ohne Einladung, automatische Weiterleitung und Rollen aus Gruppen. Die Einstellungen dazu hat bucketphobia beigetragen, danke!
+
+### Hinweis zum Update
+- Drei neue Python-Pakete (Authlib, joserfc, Requests) sind im Image enthalten. Wer selbst baut: `docker compose up -d --build`.
+- Der Healthcheck in `compose.yaml` ruft jetzt `/?autologin=0` auf. Das brauchst du nur, wenn du `OIDC_AUTOLOGIN` nutzt.
+
 ## [1.17.2] – 2026-12-13
 
 ### Neu
@@ -277,7 +286,8 @@ Erste Version zum Selbsthosten.
 - Tests, Compose-Prüfung und Docker-Probestart per GitHub Actions, Dependabot für Abhängigkeiten.
 - MIT-Lizenz, `SECURITY.md`, Issue-Vorlagen und `AGENTS.md`.
 
-[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.17.2...HEAD
+[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.18.0...HEAD
+[1.18.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.17.2...v1.18.0
 [1.17.2]: https://github.com/neodk2004/pleaseprintit/compare/v1.16.0...v1.17.2
 [1.16.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.14.2...v1.15.0
