@@ -66,6 +66,7 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 - **Größenprüfung beim Hochladen:** Modelle, die nur gedreht aufs Druckbett passen, werden nicht mehr abgelehnt. 3MF-Projekte aus dem Slicer (Bambu Studio, OrcaSlicer) mit mehreren Platten werden Platte für Platte geprüft statt als ein großer Block. Passt das Ganze nicht, aber jedes Teil einzeln, gibt es nur einen Hinweis, und die Werkstatt entscheidet.
 
 ### Behoben
+- **Vorschaubild ersetzen:** Hat ein Auftrag schon ein Foto vom fertigen Druck, ersetzt die Werkstatt es mit dem neuen Vorschaubild gleich mit. Bisher zeigte der Auftrag weiter das alte Foto.
 - **Vorschaubild ersetzen:** Ein neu hochgeladenes Vorschaubild erscheint sofort, statt dass der Browser weiter das alte aus dem Zwischenspeicher zeigt.
 
 ## [1.15.0] – 2026-12-09

@@ -66,6 +66,7 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 - **Size check on upload:** Models that only fit the print bed when rotated are no longer rejected. 3MF projects from the slicer (Bambu Studio, OrcaSlicer) with several plates are checked plate by plate instead of as one big block. If the whole thing doesn’t fit but each part does on its own, there is only a notice and the workshop decides.
 
 ### Fixed
+- **Replace preview image:** If a request already has a photo of the finished print, the workshop now replaces it together with the preview image. Until now the request kept showing the old photo.
 - **Replace preview image:** A newly uploaded preview image shows up right away instead of the browser keeping the old one from its cache.
 
 ## [1.15.0] – 2026-12-09
