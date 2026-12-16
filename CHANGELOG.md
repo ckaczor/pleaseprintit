@@ -6,6 +6,14 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 
 ## [Unreleased]
 
+### Geändert
+- **G-code-Dateien im Log:** Löscht oder ersetzt die Werkstatt eine G-code-Datei, steht das mit Auftrag, Dateiname und Zeitpunkt im Container-Log (`docker compose logs app`).
+
+### Behoben
+- **Vorschaubild ersetzen:** Hat ein Auftrag schon ein Foto vom fertigen Druck, ersetzt die Werkstatt es mit dem neuen Vorschaubild gleich mit. Bisher zeigte der Auftrag weiter das alte Foto.
+- **Vorschaubild ersetzen:** Ein neu hochgeladenes Vorschaubild erscheint sofort, statt dass der Browser weiter das alte aus dem Zwischenspeicher zeigt.
+- **Nach Updates sofort aktuell:** CSS und Skripte bekommen ihren Stand in die Adresse, deshalb zeigen Browser und installierte App nach einem Update gleich das neue Aussehen statt das alte aus dem Cache.
+
 ## [1.18.1] – 2026-12-15
 
 ### Neu
@@ -64,10 +72,6 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 - **Oberfläche nachpoliert:** Auf der Auftragsseite steht „Nächster Schritt“ über den 3D-Dateien, nur „Annehmen“ ist kräftig orange, Nebenaktionen sind gedämpft. Kleine Überschriften sind in normaler Schreibweise, die Auswahlpunkte im Profil stehen bündig, die Anmeldeseite hat eine breitere Überschrift, und der Hinweis „keine Meldungen“ ist eine Zeile und fehlt im Profil.
 - **Abhängigkeiten:** `apprise` 2.4.0 und `cryptography` 51.0.1 (Dependabot, #36 und #37), geprüft mit `pip-audit`.
 - **Größenprüfung beim Hochladen:** Modelle, die nur gedreht aufs Druckbett passen, werden nicht mehr abgelehnt. 3MF-Projekte aus dem Slicer (Bambu Studio, OrcaSlicer) mit mehreren Platten werden Platte für Platte geprüft statt als ein großer Block. Passt das Ganze nicht, aber jedes Teil einzeln, gibt es nur einen Hinweis, und die Werkstatt entscheidet.
-
-### Behoben
-- **Vorschaubild ersetzen:** Hat ein Auftrag schon ein Foto vom fertigen Druck, ersetzt die Werkstatt es mit dem neuen Vorschaubild gleich mit. Bisher zeigte der Auftrag weiter das alte Foto.
-- **Vorschaubild ersetzen:** Ein neu hochgeladenes Vorschaubild erscheint sofort, statt dass der Browser weiter das alte aus dem Zwischenspeicher zeigt.
 
 ## [1.15.0] – 2026-12-09
 

@@ -6,6 +6,14 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 
 ## [Unreleased]
 
+### Changed
+- **G-code files in the log:** When the workshop deletes or replaces a G-code file, the container log (`docker compose logs app`) records the request, file name and time.
+
+### Fixed
+- **Replace preview image:** If a request already has a photo of the finished print, the workshop now replaces it together with the preview image. Until now the request kept showing the old photo.
+- **Replace preview image:** A newly uploaded preview image shows up right away instead of the browser keeping the old one from its cache.
+- **Up to date right after updates:** CSS and scripts carry their version in the address, so browsers and the installed app show the new look right after an update instead of the old one from the cache.
+
 ## [1.18.1] – 2026-12-15
 
 ### Added
@@ -64,10 +72,6 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 - **Interface polish:** On the request page “Next step” sits above the 3D files, only “Accept” is bright orange and secondary actions are muted. Small headings use normal case, the radio buttons in the profile line up, the sign-in page has a wider headline, and the “no notifications” hint is a single line that no longer shows on the profile.
 - **Dependencies:** `apprise` 2.4.0 and `cryptography` 51.0.1 (Dependabot, #36 and #37), checked with `pip-audit`.
 - **Size check on upload:** Models that only fit the print bed when rotated are no longer rejected. 3MF projects from the slicer (Bambu Studio, OrcaSlicer) with several plates are checked plate by plate instead of as one big block. If the whole thing doesn’t fit but each part does on its own, there is only a notice and the workshop decides.
-
-### Fixed
-- **Replace preview image:** If a request already has a photo of the finished print, the workshop now replaces it together with the preview image. Until now the request kept showing the old photo.
-- **Replace preview image:** A newly uploaded preview image shows up right away instead of the browser keeping the old one from its cache.
 
 ## [1.15.0] – 2026-12-09
 
