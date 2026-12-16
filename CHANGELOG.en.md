@@ -65,6 +65,9 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 - **Dependencies:** `apprise` 2.4.0 and `cryptography` 51.0.1 (Dependabot, #36 and #37), checked with `pip-audit`.
 - **Size check on upload:** Models that only fit the print bed when rotated are no longer rejected. 3MF projects from the slicer (Bambu Studio, OrcaSlicer) with several plates are checked plate by plate instead of as one big block. If the whole thing doesn’t fit but each part does on its own, there is only a notice and the workshop decides.
 
+### Fixed
+- **Replace preview image:** A newly uploaded preview image shows up right away instead of the browser keeping the old one from its cache.
+
 ## [1.15.0] – 2026-12-09
 
 ### Added
