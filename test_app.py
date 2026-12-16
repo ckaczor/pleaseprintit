@@ -586,8 +586,8 @@ for fmt, turn, size in (("JPEG", 6, 'width="30" height="40"'), ("PNG", None, 'wi
     assert size in ben.get(f"/entry/{q1}").data.decode(), (fmt, size)
 # Vorschaubild ersetzen nimmt das Foto vom fertigen Druck mit (nur Formular der Werkstatt, nicht das Auto-Vorschaubild)
 photo = con.execute("SELECT photo FROM links WHERE id = ?", (q1,)).fetchone()[0]
-assert "Ersetzt auch das Foto" in admin.get(f"/entry/{q1}").data.decode()
-assert "Ersetzt auch das Foto" not in ben.get(f"/entry/{q1}").data.decode()
+assert 'name="also_photo" value="1" checked' in admin.get(f"/entry/{q1}").data.decode()
+assert 'name="also_photo" value="1" checked' not in ben.get(f"/entry/{q1}").data.decode()
 admin.post(f"/links/{q1}/image", data={"image": (io.BytesIO(PNG), "a.png")}, content_type="multipart/form-data")
 assert con.execute("SELECT photo FROM links WHERE id = ?", (q1,)).fetchone()[0] == photo, "Auto-Vorschaubild lässt das Foto"
 ben.post(f"/links/{q1}/image", data={"image": (io.BytesIO(PNG), "b.png"), "also_photo": "1"}, content_type="multipart/form-data")

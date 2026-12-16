@@ -10,7 +10,7 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 - **G-code files in the log:** When the workshop deletes or replaces a G-code file, the container log (`docker compose logs app`) records the request, file name and time.
 
 ### Fixed
-- **Replace preview image:** If a request already has a photo of the finished print, the workshop now replaces it together with the preview image. Until now the request kept showing the old photo.
+- **Replace preview image:** If a request already has a photo of the finished print, the workshop can now replace it together with the preview image (checkbox, ticked by default). Until now the request kept showing the old photo.
 - **Replace preview image:** A newly uploaded preview image shows up right away instead of the browser keeping the old one from its cache.
 - **Up to date right after updates:** CSS and scripts carry their version in the address, so browsers and the installed app show the new look right after an update instead of the old one from the cache.
 
