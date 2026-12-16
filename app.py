@@ -55,6 +55,31 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                   SESSION_COOKIE_SECURE=PUBLIC_URL.startswith("https://"),
                   PERMANENT_SESSION_LIFETIME=30 * 24 * 3600,
                   MAX_CONTENT_LENGTH=MAX_MODEL + 1_000_000)
+
+
+@functools.lru_cache(maxsize=None)
+def static_version(filename):
+    """Kurzer Stand einer Datei aus static/ (Änderungszeit und Größe). Das Image ist schreibgeschützt,
+    also ändert sich der Wert erst mit einem neuen Deploy. Nur Dateien: Ordner wie three/addons/ stehen
+    als Präfix in der Importmap und müssen auf „/“ enden, ein ?v=… dahinter macht den Eintrag ungültig."""
+    path = os.path.join(app.static_folder, filename)
+    if not filename or not os.path.isfile(path):
+        return None
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return format(int(st.st_mtime) ^ st.st_size, "x")
+
+
+@app.url_defaults
+def static_cache_buster(endpoint, values):
+    """Hängt ?v=… an jede url_for('static', …): Nach einem Update hat style.css & Co. eine neue Adresse,
+    sonst zeigt der Browser (vor allem die installierte App) noch tagelang das alte CSS aus dem Cache."""
+    if endpoint == "static" and "v" not in values:
+        v = static_version(values.get("filename", ""))
+        if v:
+            values["v"] = v
 ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
 # Öffentliche Demo (DEMO=1): nur Aufträge ansehen und bearbeiten, alles andere ist gesperrt (kein Mailversand, keine
 # fremden Server, keine Einstellungen, keine neuen Konten). Die Daten setzt der Betreiber regelmäßig zurück.
@@ -294,7 +319,7 @@ def queue_place(con, e):
 def save_image(con, link_id, data, ext):
     data, ext = shrink(data) or (data, ext)   # klein als WebP; nicht lesbar → Original behalten
     old = get_entry(con, link_id)["image"]
-    name = f"{link_id}.{ext}"
+    name = f"{link_id}-{secrets.token_hex(4)}.{ext}"   # neuer Name: Browser zeigen nicht das alte Bild aus dem Cache
     with open(os.path.join(IMAGES, name), "wb") as f:
         f.write(data)
     if old and old != name:
@@ -1741,7 +1766,7 @@ def resubmit(link_id):
         settle(con, new_id)
         image = None
         if old["image"]:
-            image = f"{new_id}.{old['image'].rsplit('.', 1)[1]}"
+            image = f"{new_id}-{secrets.token_hex(4)}.{old['image'].rsplit('.', 1)[1]}"
             os.replace(os.path.join(IMAGES, old["image"]), os.path.join(IMAGES, image))
         con.execute("UPDATE links SET image = ? WHERE id = ?", (image, new_id))
         con.execute("UPDATE links SET file = NULL, size = 0, image = NULL, successor = ? WHERE id = ?",
@@ -1800,14 +1825,18 @@ def save_photo(link_id):
     if not ext or len(data) > MAX_IMAGE:
         abort(400, _("Nur JPG, PNG, GIF oder WebP bis 5 MB."))
     with db() as con:
-        old = get_entry(con, link_id)["photo"]
-        name = f"{link_id}-foto-{secrets.token_hex(4)}.{ext}"   # neuer Name: Browser zeigen nicht das alte Bild
-        with open(os.path.join(IMAGES, name), "wb") as out:
-            out.write(data)
-        con.execute("UPDATE links SET photo = ? WHERE id = ?", (name, link_id))
-        if old:
-            os.remove(os.path.join(IMAGES, old))
+        store_photo(con, link_id, data, ext)
     return redirect(url_for("entry", link_id=link_id))
+
+
+def store_photo(con, link_id, data, ext):
+    old = get_entry(con, link_id)["photo"]
+    name = f"{link_id}-foto-{secrets.token_hex(4)}.{ext}"   # neuer Name: Browser zeigen nicht das alte Bild
+    with open(os.path.join(IMAGES, name), "wb") as out:
+        out.write(data)
+    con.execute("UPDATE links SET photo = ? WHERE id = ?", (name, link_id))
+    if old:
+        os.remove(os.path.join(IMAGES, old))
 
 
 @app.post("/entry/<int:link_id>/status")
@@ -2172,6 +2201,8 @@ def save_gcode(link_id):
                 prev = con.execute("SELECT file, slots FROM gcodes WHERE link_id = ? AND name = ?",
                                    (link_id, original)).fetchall()
                 old += [r["file"] for r in prev]
+                for r in prev:   # Spur im Container-Log, falls später eine Datei vermisst wird
+                    app.logger.warning("G-code ersetzt: Auftrag %s, %s (%s → %s)", link_id, original, r["file"], file)
                 con.execute("DELETE FROM gcodes WHERE link_id = ? AND name = ?", (link_id, original))
                 # eine ersetzte Datei behält ihre zuletzt gesendete Fachzuordnung
                 con.execute("INSERT INTO gcodes (link_id, file, name, tools, slots) VALUES (?, ?, ?, ?, ?)",
@@ -2196,8 +2227,12 @@ def gcode_row(con, link_id, gcode_id):
 @app.post("/entry/<int:link_id>/gcode/<int:gcode_id>/delete")
 def delete_gcode(link_id, gcode_id):
     with db() as con:
-        old = gcode_row(con, link_id, gcode_id)["file"]
+        row = gcode_row(con, link_id, gcode_id)
+        old = row["file"]
         con.execute("DELETE FROM gcodes WHERE id = ?", (gcode_id,))
+    # Spur im Container-Log (Gunicorn schreibt kein Zugriffsprotokoll), falls später eine Datei vermisst wird
+    app.logger.warning("G-code gelöscht: Auftrag %s, %s (%s, gedruckt: %s)",
+                       link_id, row["name"], old, row["printed"] or "nein")
     drop_gcode(old)
     return redirect(url_for("entry", link_id=link_id, gc=1) + "#gcode")
 
@@ -2563,6 +2598,11 @@ def replace_image(link_id):
         abort(400, _("Nur JPG, PNG, GIF oder WebP bis 5 MB."))
     with db() as con:
         save_image(con, link_id, data, ext)
+        # Gibt es schon ein Foto vom fertigen Druck, ersetzt die Werkstatt es gleich mit, sonst zeigt
+        # der Auftrag weiter das alte. Nur aus dem Formular: das automatische Vorschaubild aus der
+        # 3D-Ansicht (viewer.js) schickt das Feld nicht und überschreibt so nie ein echtes Foto.
+        if g.admin and request.form.get("also_photo") and get_entry(con, link_id)["photo"]:
+            store_photo(con, link_id, data, ext)
     return redirect(url_for("entry", link_id=link_id))
 
 

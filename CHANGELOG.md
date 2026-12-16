@@ -6,6 +6,14 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 
 ## [Unreleased]
 
+### Geändert
+- **G-code-Dateien im Log:** Löscht oder ersetzt die Werkstatt eine G-code-Datei, steht das mit Auftrag, Dateiname und Zeitpunkt im Container-Log (`docker compose logs app`).
+
+### Behoben
+- **Vorschaubild ersetzen:** Hat ein Auftrag schon ein Foto vom fertigen Druck, ersetzt die Werkstatt es mit dem neuen Vorschaubild gleich mit. Bisher zeigte der Auftrag weiter das alte Foto.
+- **Vorschaubild ersetzen:** Ein neu hochgeladenes Vorschaubild erscheint sofort, statt dass der Browser weiter das alte aus dem Zwischenspeicher zeigt.
+- **Nach Updates sofort aktuell:** CSS und Skripte bekommen ihren Stand in die Adresse, deshalb zeigen Browser und installierte App nach einem Update gleich das neue Aussehen statt das alte aus dem Cache.
+
 ## [1.18.1] – 2026-12-15
 
 ### Neu

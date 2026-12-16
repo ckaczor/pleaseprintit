@@ -137,8 +137,15 @@ anna.post(f"/links/{anna_id}/image", data={"image": (io.BytesIO(b"\x89PNG\r\n\x1
 assert anna.get(f"/entry/{anna_id}").status_code == 200
 assert 'id="homescreen"' in anna.get("/").data.decode() and 'id="homescreen"' not in client().get("/").data.decode()
 assert anna.get(f"/models/{anna_id}/file").status_code == 200
-assert anna.get(f"/img/{anna_id}.png").status_code == 200
-for path in (f"/entry/{anna_id}", f"/models/{anna_id}/file", f"/img/{anna_id}.png"):
+anna_img = sqlite3.connect(A.DB).execute("SELECT image FROM links WHERE id = ?", (anna_id,)).fetchone()[0]
+assert anna.get(f"/img/{anna_img}").status_code == 200
+# Ersetzen: neuer Dateiname (sonst zeigt der Browser das alte Bild aus dem Cache), altes Bild wird gelöscht
+anna.post(f"/links/{anna_id}/image", data={"image": (io.BytesIO(b"\x89PNG\r\n\x1a\n" + b"\1" * 20), "w.png")},
+          content_type="multipart/form-data")
+anna_img2 = sqlite3.connect(A.DB).execute("SELECT image FROM links WHERE id = ?", (anna_id,)).fetchone()[0]
+assert anna_img2 != anna_img and not os.path.exists(os.path.join(A.IMAGES, anna_img)), (anna_img, anna_img2)
+assert anna.get(f"/img/{anna_img2}").status_code == 200 and anna.get(f"/img/{anna_img}").status_code == 404
+for path in (f"/entry/{anna_id}", f"/models/{anna_id}/file", f"/img/{anna_img2}"):
     assert ben.get(path).status_code == 404, path
 assert b"teil" not in ben.get("/").data
 assert ben.post(f"/links/{anna_id}/image", data={"image": (io.BytesIO(b"\x89PNG\r\n\x1a\n"), "x.png")},
@@ -577,6 +584,18 @@ for fmt, turn, size in (("JPEG", 6, 'width="30" height="40"'), ("PNG", None, 'wi
     buf.seek(0)
     admin.post(f"/entry/{q1}/photo", data={"photo": (buf, "f." + fmt.lower())}, content_type="multipart/form-data")
     assert size in ben.get(f"/entry/{q1}").data.decode(), (fmt, size)
+# Vorschaubild ersetzen nimmt das Foto vom fertigen Druck mit (nur Formular der Werkstatt, nicht das Auto-Vorschaubild)
+photo = con.execute("SELECT photo FROM links WHERE id = ?", (q1,)).fetchone()[0]
+assert "Ersetzt auch das Foto" in admin.get(f"/entry/{q1}").data.decode()
+assert "Ersetzt auch das Foto" not in ben.get(f"/entry/{q1}").data.decode()
+admin.post(f"/links/{q1}/image", data={"image": (io.BytesIO(PNG), "a.png")}, content_type="multipart/form-data")
+assert con.execute("SELECT photo FROM links WHERE id = ?", (q1,)).fetchone()[0] == photo, "Auto-Vorschaubild lässt das Foto"
+ben.post(f"/links/{q1}/image", data={"image": (io.BytesIO(PNG), "b.png"), "also_photo": "1"}, content_type="multipart/form-data")
+assert con.execute("SELECT photo FROM links WHERE id = ?", (q1,)).fetchone()[0] == photo, "Freund ersetzt das Foto nicht"
+NEW = PNG[:8] + bytes([2]) * 20
+admin.post(f"/links/{q1}/image", data={"image": (io.BytesIO(NEW), "c.png"), "also_photo": "1"}, content_type="multipart/form-data")
+photo2 = con.execute("SELECT photo FROM links WHERE id = ?", (q1,)).fetchone()[0]
+assert photo2 != photo and not os.path.exists(os.path.join(A.IMAGES, photo)) and ben.get(f"/img/{photo2}").data == NEW
 assert place(ben, q1) is not None and 'Nochmal drucken' not in ben.get(f"/entry/{q1}").data.decode()
 admin.post(f"/entry/{q1}/status", data={"status": "gedruckt"})
 att = [p for p in sent[-1].iter_attachments()]
@@ -877,6 +896,15 @@ assert "eval" not in carl.get(f"/entry/{sid}").headers["Content-Security-Policy"
 csp = client().get("/static/occt/occt-import-js-worker.js").headers["Content-Security-Policy"]
 assert "'unsafe-eval'" in csp and "'wasm-unsafe-eval'" in csp, "nur der STEP-Worker darf eval"
 admin.post("/settings/bed", data={"bed_x": "", "bed_y": "", "bed_z": ""})
+
+# Statische Dateien tragen ihren Stand in der Adresse, damit nach einem Update kein altes CSS aus dem Cache kommt
+css = re.search(r'href="(/static/style\.css\?v=[0-9a-f]+)"', carl.get("/").data.decode())
+assert css, "style.css mit ?v="
+assert carl.get(css.group(1)).status_code == 200
+with A.app.test_request_context():
+    assert "?v=" not in A.url_for("static", filename="gibtsnicht.css"), "fehlende Datei ohne Version"
+    # Ordner-Präfix der Importmap muss auf „/“ enden, sonst lädt die 3D-Vorschau nicht
+    assert A.url_for("static", filename="three/addons/") == "/static/three/addons/", "Ordner ohne Version"
 
 # Slicer-Knöpfe: nur gewählte, nur Werkstatt, Link mit Signatur holt genau die Datei ohne Anmeldung
 assert "orcaslicer://" not in admin.get(f"/entry/{sid}").data.decode(), "ohne Auswahl keine Knöpfe"
@@ -1913,8 +1941,10 @@ with patch.object(A.moonraker, "cached_status", return_value={
     page = admin.get(f"/entry/{k2_id}").data.decode()
 assert 'value="1D" data-color="#FF8800" selected' in page and page.count('value="ext" selected') >= 2, "Zuordnung je Datei vorausgewählt"
 old_file = rows[1][1]
-r = admin.post(f"/entry/{k2_id}/gcode", data=gcode_upload("platte 2.gcode", b"G1 X1\n"), content_type="multipart/form-data")
+with patch.object(A.app.logger, "warning") as log:
+    r = admin.post(f"/entry/{k2_id}/gcode", data=gcode_upload("platte 2.gcode", b"G1 X1\n"), content_type="multipart/form-data")
 assert r.status_code == 302, (r.status_code, r.data[:400])
+assert log.call_count == 1 and "ersetzt" in log.call_args[0][0] and old_file in log.call_args[0], "Ersetzen steht im Log"
 rows = gcode_rows()
 assert len(rows) == 2 and not os.path.exists(os.path.join(A.MODELS, old_file)), "gleicher Name ersetzt die alte Datei"
 assert rows[1][4] == "1=ext", "ersetzte Datei behält ihre Fachzuordnung"
@@ -1956,9 +1986,13 @@ for extra in gcode_rows()[2:]:
 if set(os.listdir(A.MODELS)) != before:
     race_failures.append("VULN-028: abgelehnter Upload hinterlässt eine Datei")
 assert not race_failures, race_failures
-assert anna.post(f"/entry/{k2_id}/gcode/{g1}/delete").status_code == 403
+with patch.object(A.app.logger, "warning") as log:
+    assert anna.post(f"/entry/{k2_id}/gcode/{g1}/delete").status_code == 403
+assert not log.called, "abgewiesenes Löschen steht nicht im Log"
 for r in rows:
-    assert admin.post(f"/entry/{k2_id}/gcode/{r[0]}/delete").status_code == 302
+    with patch.object(A.app.logger, "warning") as log:
+        assert admin.post(f"/entry/{k2_id}/gcode/{r[0]}/delete").status_code == 302
+    assert log.call_count == 1 and "gelöscht" in log.call_args[0][0] and r[1] in log.call_args[0], "Löschen steht im Log"
     assert not os.path.exists(os.path.join(A.MODELS, r[1]))
 assert gcode_rows() == []
 assert admin.post(f"/entry/{k2_id}/print", data={"slot-1": "1A"}).status_code == 400, "ohne Datei und ohne Hinterlegtes"
