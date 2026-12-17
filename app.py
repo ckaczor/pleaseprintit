@@ -1119,7 +1119,7 @@ def safe_next(nxt=None):
     if nxt is None:
         nxt = request.form.get("next", "")
     # isprintable: Browser werfen Tab und Zeilenumbruch aus URLs, aus "/<Tab>/fremd.example" würde "//fremd.example"
-    ok = nxt.isprintable() and nxt.startswith("/") and not nxt.startswith(("//", "/\\"))
+    ok = nxt.isprintable() and nxt.startswith("/") and not nxt.startswith(("//", "/\\")) and not urlparse(nxt).netloc
     return nxt if ok else url_for("index")
 
 
