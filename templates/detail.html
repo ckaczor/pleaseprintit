@@ -157,6 +157,11 @@
     {% else %}
       {{ picture(e) }}
     {% endif %}
+    <form class="card" method="post" action="{{ url_for('save_requestor_note', link_id=e.id) }}" style="margin-top:var(--s4)">
+      <label for="requestor_note">{{ icon('file') }} {{ _('Hinweis für die Werkstatt') }}</label>
+      <textarea id="requestor_note" name="requestor_note" maxlength="2000" placeholder="{{ _('Keine Eile – mach es einfach, wenn du dazu kommst') }}">{{ e.requestor_note or '' }}</textarea>
+      <button class="btn" style="margin-top:var(--s3)">{{ _('Speichern') }}</button>
+    </form>    
     {% if g.admin %}
     <form class="card status" method="post" action="{{ url_for('set_status', link_id=e.id) }}" style="margin-top:var(--s4)">
       {% set reject = url_for('set_status', link_id=e.id, status='abgelehnt') %}

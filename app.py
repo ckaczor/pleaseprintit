@@ -182,7 +182,8 @@ def db():
                      ("note", "TEXT"), ("photo", "TEXT"), ("price", "REAL"), ("paid", "INTEGER NOT NULL DEFAULT 0"),
                      ("deal", "TEXT"), ("tracking", "TEXT"), ("print_file", "TEXT"), ("print_minutes", "INTEGER"),
                      ("video", "TEXT"), ("print_slots", "TEXT"),
-                     ("gcode", "TEXT"), ("gcode_name", "TEXT"), ("gcode_tools", "TEXT")):
+                     ("gcode", "TEXT"), ("gcode_name", "TEXT"), ("gcode_tools", "TEXT"),
+                     ("requestor_note", "TEXT")):
         # note: interne Notiz; photo: Bild vom fertigen Druck; video: Zeitraffer-MP4; print_slots: zuletzt gesendete CFS-Fächer
         # price: festgehaltener Preis in €, NULL = wird berechnet
         # paid: 1 = bezahlt (Haken der Werkstatt oder vom Guthaben abgebucht)
@@ -191,6 +192,7 @@ def db():
         # gcode/gcode_name/gcode_tools: früher der eine hinterlegte G-code, jetzt Tabelle gcodes (nur noch für die Übernahme)
         # print_minutes: überschriebene Druckzeit in Minuten für die Kostenschätzung
         # deal: Preis aushandeln – 'offer' = Angebot der Werkstatt, 'counter' = Gegenvorschlag des Freundes, 'agreed' = angenommen
+        # requestor_note: Anmerkungen des Auftraggebers
         if col not in cols:
             con.execute(f"ALTER TABLE links ADD COLUMN {col} {typ}")
     if not con.execute("SELECT 1 FROM sqlite_master WHERE name = 'parts'").fetchone():
@@ -1463,7 +1465,8 @@ def create_order():
         if err := limit_error(con):
             return new_page(err, 400)
     extra = {"filament": filament, "color": color, "color_hex": color_hex,
-             "qty": parse_qty(request.form)}
+             "qty": parse_qty(request.form),
+             "requestor_note": request.form.get("requestor_note", "").strip()[:2000] or None}
     if has_file:
         return save_file_order(files, [fmt_dims(d) if d else None for d in sizes], title, extra)
     extra["dims"] = fmt_dims(sizes[0]) if sizes and sizes[0] else None
@@ -1807,7 +1810,8 @@ def resubmit(link_id):
         filament, color, color_hex = choice
         new_id = insert(con, title=old["title"], url=old["url"], site=old["site"], file=old["file"],
                         file_name=old["file_name"], size=old["size"], dims=old["dims"], volume=old["volume"],
-                        qty=parse_qty(request.form), filament=filament, color=color, color_hex=color_hex)
+                        qty=parse_qty(request.form), filament=filament, color=color, color_hex=color_hex,
+                        requestor_note=old["requestor_note"])
         con.execute("UPDATE parts SET link_id = ? WHERE link_id = ?", (new_id, link_id))
         settle(con, new_id)
         image = None
@@ -1853,7 +1857,7 @@ def repeat(link_id):
         new_id = insert(con, title=old["title"], url=old["url"], site=old["site"], file=file,
                         file_name=old["file_name"], size=old["size"] if file else 0, dims=old["dims"],
                         volume=old["volume"], qty=parse_qty(request.form), filament=old["filament"],
-                        color=old["color"], color_hex=old["color_hex"])
+                        color=old["color"], color_hex=old["color_hex"], requestor_note=old["requestor_note"])
         for p in parts:
             add_part(con, new_id, p)
             con.execute("UPDATE parts SET priced = ? WHERE id = last_insert_rowid()", (p["priced"],))
@@ -2059,6 +2063,12 @@ def save_note(link_id):
         con.execute("UPDATE links SET note = ? WHERE id = ?", (request.form.get("note", "").strip()[:2000] or None, link_id))
     return redirect(url_for("entry", link_id=link_id))
 
+@app.post("/entry/<int:link_id>/requestor_note")
+def save_requestor_note(link_id):
+    with db() as con:
+        get_entry(con, link_id)
+        con.execute("UPDATE links SET requestor_note = ? WHERE id = ?", (request.form.get("requestor_note", "").strip()[:2000] or None, link_id))
+    return redirect(url_for("entry", link_id=link_id))
 
 @app.post("/settings/previews")
 def save_previews():
