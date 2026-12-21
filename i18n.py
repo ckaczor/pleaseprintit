@@ -217,6 +217,8 @@ T = {
     "Neue Nachricht von der Werkstatt": ("New message from the workshop", "Nouveau message de l'atelier"),
     "Interne Notiz": ("Internal note", "Note interne"),
     "Hinweis für die Werkstatt": ("Note for the workshop", "Note pour l’atelier"),
+    "{name} hat den Hinweis geändert": ("{name} changed the note", "{name} a modifié la note"),
+    "{name} hat den Hinweis entfernt": ("{name} removed the note", "{name} a supprimé la note"),
     "Keine Eile – mach es einfach, wenn du dazu kommst": ("No rush, whenever you get to it", "Pas de précipitation, quand tu veux"),
     # --- Warteschlange, Nochmal drucken, Foto ---
     "Platz {n} in der Warteschlange": ("Position {n} in the queue", "Position {n} dans la file d'attente"),

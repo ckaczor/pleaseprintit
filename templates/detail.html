@@ -114,6 +114,14 @@
 </section>
 {% endmacro %}
 
+{% macro requestor_note() %}
+<form class="card" method="post" action="{{ url_for('save_requestor_note', link_id=e.id) }}" style="margin-top:var(--s4)">
+  <label for="requestor_note">{{ icon('file') }} {{ _('Hinweis für die Werkstatt') }}</label>
+  <textarea id="requestor_note" name="requestor_note" maxlength="2000" placeholder="{{ _('Keine Eile – mach es einfach, wenn du dazu kommst') }}">{{ e.requestor_note or '' }}</textarea>
+  <button class="btn" style="margin-top:var(--s3)">{{ _('Speichern') }}</button>
+</form>
+{% endmacro %}
+
 {% if e.status == 'abgelehnt' and not g.admin %}
 {# Freund: Ablehnung mit Original-Vorschau und Grund #}
 <div class="reject rise" style="--i:1">
@@ -123,6 +131,7 @@
     <div class="reason" role="note">{{ sad() }}<div><b>{{ _('Leider nicht – warum?') if e.reason else _('Leider nicht') }}</b>
       <p>{{ reason_text(e.reason) if e.reason else _('Die Werkstatt kann diesen Wunsch nicht drucken.') }}</p></div></div>
     <div class="card">{{ specs() }}</div>
+    {{ requestor_note() }}
     {% if can_resubmit %}
     <form class="card resubmit" method="post" action="{{ url_for('resubmit', link_id=e.id) }}" style="margin-top:var(--s4)">
       <h3>{{ icon('spool') }} {{ _('Mit anderem Filament neu einreichen') }}</h3>
@@ -157,11 +166,7 @@
     {% else %}
       {{ picture(e) }}
     {% endif %}
-    <form class="card" method="post" action="{{ url_for('save_requestor_note', link_id=e.id) }}" style="margin-top:var(--s4)">
-      <label for="requestor_note">{{ icon('file') }} {{ _('Hinweis für die Werkstatt') }}</label>
-      <textarea id="requestor_note" name="requestor_note" maxlength="2000" placeholder="{{ _('Keine Eile – mach es einfach, wenn du dazu kommst') }}">{{ e.requestor_note or '' }}</textarea>
-      <button class="btn" style="margin-top:var(--s3)">{{ _('Speichern') }}</button>
-    </form>    
+    {{ requestor_note() }}
     {% if g.admin %}
     <form class="card status" method="post" action="{{ url_for('set_status', link_id=e.id) }}" style="margin-top:var(--s4)">
       {% set reject = url_for('set_status', link_id=e.id, status='abgelehnt') %}

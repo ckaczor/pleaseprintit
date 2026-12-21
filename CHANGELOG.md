@@ -7,7 +7,7 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 ## [Unreleased]
 
 ### Neu
-- Freunde können beim Einreichen und später im Auftrag einen optionalen Hinweis für die Werkstatt ergänzen. Der Hinweis wird beim Wiederholen oder Neu-Einreichen übernommen.
+- Freunde können beim Einreichen und später im Auftrag, auch nach einer Ablehnung, einen optionalen Hinweis für die Werkstatt ergänzen. Änderungen und Entfernungen melden sich bei der Werkstatt; der Hinweis wird beim Wiederholen oder Neu-Einreichen übernommen.
 
 ## [1.18.2] – 2026-12-16
 

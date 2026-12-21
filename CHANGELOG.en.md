@@ -7,7 +7,7 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 ## [Unreleased]
 
 ### Added
-- Friends can add an optional note for the workshop when submitting a request or later from its details. The note carries over when repeating or resubmitting the request.
+- Friends can add an optional note for the workshop when submitting a request or later from its details, including after rejection. Changes and removals notify the workshop; the note carries over when repeating or resubmitting the request.
 
 ## [1.18.2] – 2026-12-16
 

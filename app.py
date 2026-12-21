@@ -85,7 +85,7 @@ ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
 # fremden Server, keine Einstellungen, keine neuen Konten). Die Daten setzt der Betreiber regelmäßig zurück.
 DEMO = os.environ.get("DEMO") == "1"
 DEMO_POST = {"login", "logout", "set_lang", "create_order", "set_status", "add_comment", "save_note", "cancel_order",
-             "resubmit", "repeat", "edit_order", "archive", "save_look"}
+             "resubmit", "repeat", "edit_order", "archive", "save_look", "save_requestor_note"}
 if DEMO:
     app.config["MAX_CONTENT_LENGTH"] = 8_000_000
 DB = os.environ.get("DB_PATH", "/data/app.db")
@@ -2066,8 +2066,14 @@ def save_note(link_id):
 @app.post("/entry/<int:link_id>/requestor_note")
 def save_requestor_note(link_id):
     with db() as con:
-        get_entry(con, link_id)
-        con.execute("UPDATE links SET requestor_note = ? WHERE id = ?", (request.form.get("requestor_note", "").strip()[:2000] or None, link_id))
+        e = get_entry(con, link_id)
+        text = request.form.get("requestor_note", "").strip()[:2000] or None
+        con.execute("UPDATE links SET requestor_note = ? WHERE id = ?", (text, link_id))
+        if not g.admin and text != (e["requestor_note"] or None):
+            name = g.user["name"]
+            headline = (lambda: _("{name} hat den Hinweis geändert", name=name)) if text else (
+                lambda: _("{name} hat den Hinweis entfernt", name=name))
+            notify_workshop(con, e, headline, text)
     return redirect(url_for("entry", link_id=link_id))
 
 @app.post("/settings/previews")
