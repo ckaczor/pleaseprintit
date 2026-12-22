@@ -6,6 +6,11 @@ Alle wichtigen Änderungen an PleasePrintit. Versionen folgen [Semantic Versioni
 
 ## [Unreleased]
 
+Idee und erste Umsetzung von ckaczor (PR #42), danke!
+
+### Hinzugefügt
+- **Hinweis für die Werkstatt:** Freunde können beim Einreichen und später in den Details des Auftrags, auch nach einer Ablehnung, einen optionalen Hinweis ergänzen. Die Werkstatt darf ihn ebenfalls ändern. Jede Änderung bleibt in einem Verlauf stehen, mit Verfasser, Zeitpunkt und dem früheren Wortlaut; die andere Seite wird benachrichtigt. Beim Neu-Einreichen ziehen Hinweis und Verlauf mit um, beim Wiederholen der Hinweis.
+
 ## [1.19.0] – 2026-12-18
 
 Idee von elpatron68 (Push-Nachrichten direkt in der App), danke!
