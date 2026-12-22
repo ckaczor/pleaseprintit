@@ -6,6 +6,8 @@ All notable changes to PleasePrintit. Versions follow [Semantic Versioning](http
 
 ## [Unreleased]
 
+## [1.19.1] – 2026-12-22
+
 Idea and first implementation by ckaczor (PR #42), thank you!
 
 ### Added
@@ -343,7 +345,8 @@ First self-hosting release.
 - Tests, compose validation and a Docker test run via GitHub Actions, Dependabot for dependencies.
 - MIT license, `SECURITY.md`, issue templates and `AGENTS.md`.
 
-[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.19.0...HEAD
+[Unreleased]: https://github.com/neodk2004/pleaseprintit/compare/v1.19.1...HEAD
+[1.19.1]: https://github.com/neodk2004/pleaseprintit/compare/v1.19.0...v1.19.1
 [1.19.0]: https://github.com/neodk2004/pleaseprintit/compare/v1.18.2...v1.19.0
 [1.18.2]: https://github.com/neodk2004/pleaseprintit/compare/v1.18.1...v1.18.2
 [1.18.1]: https://github.com/neodk2004/pleaseprintit/compare/v1.17.2...v1.18.1
